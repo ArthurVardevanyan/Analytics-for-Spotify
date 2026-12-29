@@ -40,7 +40,6 @@
     "eventlisteners",
     "externaldns",
     "homelab",
-    "knative",
     "kubectl",
     "kubernetes",
     "Kustomization",

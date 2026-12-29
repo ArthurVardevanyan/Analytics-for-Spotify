@@ -11,7 +11,6 @@ resources:
   #- triggers/binding.yaml
   #- triggers/template.yaml
   #- triggers/route.yaml
-  - knative-rbac.yaml
   - push-secret.yaml
   - namespace.yaml
   - network-policy.yaml

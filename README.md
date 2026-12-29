@@ -328,7 +328,6 @@ Key settings in [AnalyticsForSpotify/settings.py](AnalyticsForSpotify/settings.p
 Kustomize overlays in `kubernetes/overlays/`:
 
 - **okd-external/**: OpenShift with external Route (HTTPS via Let's Encrypt)
-- **okd-knative/**: Serverless Knative deployment (scale-to-zero)
 - **sno/**: Single-node OpenShift (development/testing)
 
 Key configurations:
