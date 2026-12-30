@@ -9,12 +9,13 @@
   - [2. Restructure & ORM Migration (February - April 2021)](#2-restructure--orm-migration-february---april-2021)
   - [3. Docker & the First CI/CD (June - September 2021)](#3-docker--the-first-cicd-june---september-2021)
   - [4. Kubernetes & Security Hardening (October - December 2021)](#4-kubernetes--security-hardening-october---december-2021)
-  - [5. Tekton CI/CD (January - October 2022)](#5-tekton-cicd-january---october-2022)
-  - [6. Knative & Dependency Automation (November - December 2023)](#6-knative--dependency-automation-november---december-2023)
-  - [7. GitOps & PostgreSQL (January - December 2024)](#7-gitops--postgresql-january---december-2024)
-  - [8. SNO, Vault Removal & Storage Evolution (March - September 2025)](#8-sno-vault-removal--storage-evolution-march---september-2025)
-  - [9. Renovate & UX Overhaul (December 2025 - February 2026)](#9-renovate--ux-overhaul-december-2025---february-2026)
-  - [10. CNPG & Gateway API (March - October 2026)](#10-cnpg--gateway-api-march---october-2026)
+  - [5. Tekton CI/CD (May - October 2022)](#5-tekton-cicd-may---october-2022)
+  - [6. Full ORM Conversion & Pipelines-as-Code (November 2022 - October 2023)](#6-full-orm-conversion--pipelines-as-code-november-2022---october-2023)
+  - [7. Knative & Dependency Automation (November - December 2023)](#7-knative--dependency-automation-november---december-2023)
+  - [8. GitOps & PostgreSQL (February - December 2024)](#8-gitops--postgresql-february---december-2024)
+  - [9. SNO, Vault Removal & Storage Evolution (March - September 2025)](#9-sno-vault-removal--storage-evolution-march---september-2025)
+  - [10. Renovate & UX Overhaul (December 2025 - February 2026)](#10-renovate--ux-overhaul-december-2025---february-2026)
+  - [11. CNPG & Gateway API (March - October 2026)](#11-cnpg--gateway-api-march---october-2026)
 
 ## Overview
 
@@ -67,7 +68,7 @@ across the stack.
 - **December 2021**: **CSRF support** (cookies, origins), GitLab IaC scanner with a hybrid scanning mode, JavaScript linting, and test coverage moved from Nose to Coverage.
 - **Key Tech:** Kubernetes, GitLab SAST/IaC, CSRF protection.
 
-## 5. Tekton CI/CD (January - October 2022)
+## 5. Tekton CI/CD (May - October 2022)
 
 CI/CD migrated from GitLab to **Tekton** with Pipelines-as-Code-style
 webhook triggers, and the codebase got its first real documentation.
@@ -77,7 +78,21 @@ webhook triggers, and the codebase got its first real documentation.
 - **October 2022**: **Code documentation** pass across setup.py, the Spotify backend, and the monitoring backend; Tekton route and build speed tweaks.
 - **Key Tech:** Tekton, Vault, Kubernetes.
 
-## 6. Knative & Dependency Automation (November - December 2023)
+## 6. Full ORM Conversion & Pipelines-as-Code (November 2022 - October 2023)
+
+The migration away from raw SQL, started with the initial model set in
+2021, was completed: the remaining code paths moved onto the Django
+ORM, and CI/CD moved onto Pipelines-as-Code, the pipeline model the
+project still runs today.
+
+- **November 2022**: Code documentation continued across the views and credentials modules.
+- **December 2022**: **MariaDB 10.6 → 10.10** upgrade, SQL query parameter hardening, Kubernetes **startup probes**, **Tekton privilege reduction**, and container image/Containerfile cleanup.
+- **January 2023**: SSL support and Tekton command updates.
+- **March - April 2023**: **Full ORM conversion** - listening history, playlist songs, credentials, views, and the maintenance scripts moved off raw SQL onto the Django ORM, including a native replacement for MySQL `GROUP_CONCAT`; playlist-songs bulk import, query optimization, and a **Python 3.11** venv.
+- **September - October 2023**: **Pipelines-as-Code** adoption - application pipeline and base image on Tekton, settled by the git-auth workspace fix.
+- **Key Tech:** Django ORM, MariaDB, Pipelines-as-Code, Tekton.
+
+## 7. Knative & Dependency Automation (November - December 2023)
 
 The app explored serverless deployment and started automating its
 dependency hygiene.
@@ -86,7 +101,7 @@ dependency hygiene.
 - **December 2023**: Cache testing and listening-history data tuning (playlist songs data adjustments).
 - **Key Tech:** Knative, Dependabot, CodeQL.
 
-## 7. GitOps & PostgreSQL (January - December 2024)
+## 8. GitOps & PostgreSQL (February - December 2024)
 
 Deployment became fully GitOps-driven, and the database moved to
 PostgreSQL.
@@ -96,7 +111,7 @@ PostgreSQL.
 - **December 2024**: **PostgreSQL** switch from the previous database; **Clair** image scanning inception; Quay short-lived auth; Chart.js line-tension smoothing; keep-alive thread error handling.
 - **Key Tech:** ArgoCD, External Secrets Operator, PostgreSQL, Clair, Quay.
 
-## 8. SNO, Vault Removal & Storage Evolution (March - September 2025)
+## 9. SNO, Vault Removal & Storage Evolution (March - September 2025)
 
 The deployment adapted to the homelab's shift to single-node and edge
 topologies, and secrets moved out of the pipeline.
@@ -106,7 +121,7 @@ topologies, and secrets moved out of the pipeline.
 - **August - September 2025**: Postgres/MinIO **backup target switches**, MinIO UNAS gateway for OKD, and the Postgres microshift switch with storage updates.
 - **Key Tech:** Single Node OpenShift, MinIO, short-lived tokens.
 
-## 9. Renovate & UX Overhaul (December 2025 - February 2026)
+## 10. Renovate & UX Overhaul (December 2025 - February 2026)
 
 Dependency management was consolidated under Renovate, and the
 frontend got its largest feature push to date.
@@ -116,7 +131,7 @@ frontend got its largest feature push to date.
 - **February 2026**: Robustness fixes - graceful handling of non-whitelisted users, cross-origin check, user-deletion confirm box, and load-time optimization.
 - **Key Tech:** Renovate, Chart.js, multi-stage builds.
 
-## 10. CNPG & Gateway API (March - October 2026)
+## 11. CNPG & Gateway API (March - October 2026)
 
 The database platform converged on CloudNativePG, and ingress migrated
 to the Kubernetes Gateway API.
