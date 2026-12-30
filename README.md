@@ -36,6 +36,7 @@ A self-hosted Spotify listening history tracker with real-time monitoring, histo
 - **[Architecture Deep Dive](docs/ARCHITECTURE.md)**: System design, worker management, data flow, authentication, duplicate detection algorithm
 - **[Complete API Reference](docs/API.md)**: All 32 endpoints with request/response examples, error codes, pagination
 - **[Database Schema](docs/references.md)**: Table structures, relationships, constraints
+- **[Changelog](CHANGELOG.md)**: Thematic history from the 2020 script inception through the Django rewrite, Kubernetes/GitOps evolution, and the CNPG/Gateway API era
 
 ## Quick Start
 
